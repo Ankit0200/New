@@ -1,0 +1,50 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* @theme {
+	--color-primary: #ff80ab;
+	--color-secondary: #ffb3c6;
+	--color-lighter: #2d2d2d;
+	--color-darker: #121212;
+	--color-bg: #1a1a1a;
+} */
+
+:root {
+	--color-primary: #ff80ab;
+	/* Light pink (main accent, contrasting) */
+	--color-secondary: #ffc1e3;
+	/* Softer pink for hover and subtle highlights */
+	--color-lighter: #2e2e2e;
+	/* Card / surface background */
+	--color-darker: #121212;
+	/* Main background */
+	--color-bg: #1a1a1a;
+	/* Overall page background */
+	--color-outline: rgba(255, 128, 171, 0.25);	/* Light outlines for contrast */
+}
+
+:root {
+	background-color: #040D12;
+	position: relative;
+	min-height: 100%;
+	margin: 0;
+	padding: 0;
+}
+
+
+.red-gradient {
+	background: #f75151;
+	background: linear-gradient(-90deg, #f75151 0%, rgba(80, 51, 51, 0) 100%);
+	background: -webkit-linear-gradient(
+	  -90deg,
+	  #f75151 0%,
+	  rgba(60, 51, 80, 0) 100%
+	);
+  }
+
+  .red-blue-gradient {
+	background: "#00cea8";
+	background: linear-gradient(90.13deg, #00cea8 1.9%, #f75151 97.5%);
+	background: -webkit-linear-gradient(-90.13deg, #00cea8 1.9%, #f75151 97.5%);
+  }

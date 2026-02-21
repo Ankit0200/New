@@ -4,7 +4,9 @@ import useExercises from "../zustand/useExercises";
 import useCam from "../hooks/useCam";
 import useCurl from "../hooks/useCurl";
 import useBackcurl from "../hooks/useBackcurl";
+import useCoach from "../hooks/useCoach";
 import { AiOutlineLoading3Quarters } from "react-icons/ai";
+import CoachPanel from "./CoachPanel";
 
 const ExerciseInfo = () => {
   const { savedexercises, setSavedexercises } = useExercises();
@@ -14,6 +16,7 @@ const ExerciseInfo = () => {
   const { handlebirun, handlebistop, loadingg, startedd } = useCurl();
   const { handlebcurlrun, handlebcurlstop, loadinggg, starteddd } =
     useBackcurl();
+  const { coachLoading, coachActive, startCoach, stopCoach } = useCoach();
 
   const toggleSaveExercise = (exer) => {
     const isSaved = savedexercises.some(
@@ -29,10 +32,27 @@ const ExerciseInfo = () => {
     }
   };
 
+  const exerciseToCoachName = {
+    1: "warrior_pose",
+    2: "bicep_curl",
+    3: "back_curl",
+    4: "general",
+    5: "general",
+    6: "general",
+    7: "general",
+    8: "general",
+    9: "general",
+  };
+
   const handleRunPythonScript = (exer) => {
     if (exer.id == 2) handlebirun();
     else if (exer.id == 3) handlebcurlrun();
     else handlerun();
+  };
+
+  const handleStartCoach = (exer) => {
+    const coachExercise = exerciseToCoachName[exer.id] || "general";
+    startCoach(coachExercise);
   };
 
   const handleStopPythonScript = (exer) => {
@@ -92,20 +112,29 @@ const ExerciseInfo = () => {
   </div>
 
   {/* Right panel */}
-  <div className="flex-[72%] flex items-center justify-center bg-[#1e1e1e] rounded-xl p-6 shadow-inner shadow-black/30 min-h-[300px]">
-    {(loading || loadingg || loadinggg) ? (
-      <div className="flex flex-col items-center gap-4">
-        <AiOutlineLoading3Quarters className="animate-spin text-[#ff80ab] w-14 h-14" />
-        <p className="text-gray-300 text-lg">Loading... Please wait!</p>
-      </div>
-    ) : (
-      <button
-        className="text-base font-semibold rounded-lg border-2 border-[#ff80ab] px-8 py-3 text-[#ff80ab] hover:bg-[#ff80ab] hover:text-black transition-all duration-200"
-        onClick={() => handleRunPythonScript(exer)}
-      >
-        {(started || startedd || starteddd) ? "Started" : "Start Exercise"}
-      </button>
-    )}
+  <div className="flex-[72%] flex flex-col gap-6 bg-[#1e1e1e] rounded-xl p-6 shadow-inner shadow-black/30 min-h-[300px]">
+    <div className="flex-1 flex items-center justify-center">
+      {(loading || loadingg || loadinggg) ? (
+        <div className="flex flex-col items-center gap-4">
+          <AiOutlineLoading3Quarters className="animate-spin text-[#ff80ab] w-14 h-14" />
+          <p className="text-gray-300 text-lg">Loading... Please wait!</p>
+        </div>
+      ) : (
+        <button
+          className="text-base font-semibold rounded-lg border-2 border-[#ff80ab] px-8 py-3 text-[#ff80ab] hover:bg-[#ff80ab] hover:text-black transition-all duration-200"
+          onClick={() => handleRunPythonScript(exer)}
+        >
+          {(started || startedd || starteddd) ? "Started" : "Start Exercise"}
+        </button>
+      )}
+    </div>
+
+    <CoachPanel
+      coachActive={coachActive}
+      coachLoading={coachLoading}
+      onStart={() => handleStartCoach(exer)}
+      onStop={stopCoach}
+    />
   </div>
 </div>
 

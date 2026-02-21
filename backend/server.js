@@ -125,6 +125,55 @@ app.get('/api/bcurl-end', (req, res) => {
 });
 
 
+// ---------------------------------------------------------------------------
+// AI Coach (Gemini Live + MediaPipe)
+// ---------------------------------------------------------------------------
+let coachProcess;
+
+const startCoach = (exerciseName) => {
+  const proc = spawn('/opt/homebrew/bin/python3.11', [
+    './backend/opencv/coach.py',
+    exerciseName || 'general',
+  ]);
+  console.log(`Coach process started for exercise: ${exerciseName}`);
+
+  proc.stdout.on('data', (data) => {
+    console.log(`[COACH STDOUT] ${data}`);
+  });
+
+  proc.stderr.on('data', (data) => {
+    console.error(`[COACH STDERR] ${data}`);
+  });
+
+  proc.on('exit', (code) => {
+    console.log(`Coach process exited with code ${code}`);
+    coachProcess = null;
+  });
+
+  return proc;
+};
+
+app.post('/api/coach/start', (req, res) => {
+  const { exercise } = req.body;
+  if (!coachProcess) {
+    coachProcess = startCoach(exercise);
+    res.sendStatus(200);
+  } else {
+    res.status(400).send('AI Coach is already running');
+  }
+});
+
+app.post('/api/coach/stop', (req, res) => {
+  if (coachProcess) {
+    coachProcess.kill();
+    coachProcess = null;
+    res.sendStatus(200);
+  } else {
+    res.status(400).send('AI Coach is not running');
+  }
+});
+
+
 app.post("/api/proxy-fetch", async (req, res) => {
   try {
     const loginRes = await axios.post(
